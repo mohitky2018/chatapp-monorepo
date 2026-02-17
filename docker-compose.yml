@@ -1,0 +1,33 @@
+services:
+  chatapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chatapp
+    ports:
+      - "80:80"
+    environment:
+      - APP_NAME=ChatApp
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_URL=http://localhost
+      - DB_CONNECTION=sqlite
+      - SESSION_DRIVER=database
+      - QUEUE_CONNECTION=database
+      - CACHE_STORE=database
+      - BROADCAST_CONNECTION=reverb
+      - REVERB_APP_ID=chatapp
+      - REVERB_APP_KEY=chatapp-reverb-key
+      - REVERB_APP_SECRET=chatapp-reverb-secret
+      - REVERB_HOST=localhost
+      - REVERB_SERVER_HOST=0.0.0.0
+      - REVERB_PORT=8080
+      - REVERB_SCHEME=http
+    volumes:
+      - chatapp-data:/var/www/html/database
+      - chatapp-storage:/var/www/html/storage
+    restart: unless-stopped
+
+volumes:
+  chatapp-data:
+  chatapp-storage:
