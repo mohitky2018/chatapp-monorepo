@@ -9,6 +9,18 @@ Welcome to the Chat Application Monorepo. This project consists of a Laravel-bas
 
 ## Quick Start
 
+## Docker
+
+Run the entire application (frontend + backend + WebSocket) in a single Docker container.
+
+```bash
+docker compose up --build
+```
+
+Open [http://localhost](http://localhost).
+
+## Manual Setup
+
 To get started, please refer to the specific README files for each part of the application:
 
 1.  **Backend Setup**: Follow the instructions in [Chat-backend/README.md](./Chat-backend/README.md) to set up the API and websocket server.
